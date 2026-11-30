@@ -10,6 +10,9 @@
   "workspaces": [
     "template"
   ],
+  "scripts": {
+    "template": "yarn workspace ProjectName"
+  },
   "author": {
     "name": "Pham Ngoc Thach",
     "email": "thachxyz123@gmail.com"
