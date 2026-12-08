@@ -10,7 +10,7 @@ import {createJSONStorage, persist} from 'zustand/middleware';
 import type {StoreEntry} from 'rozenite-zustand-devtools';
 import type {StateStorage} from 'zustand/middleware';
 
-const storage = new MMKVLoader()
+export const storage = new MMKVLoader()
   // TODO: đổi id tùy ý
   .withInstanceID('Zuuist97sbs')
   .withEncryption()

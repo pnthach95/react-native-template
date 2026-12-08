@@ -10,6 +10,7 @@ import {useTranslation} from 'react-i18next';
 import ErrorBoundary from 'react-native-error-boundary';
 import {GestureHandlerRootView} from 'react-native-gesture-handler';
 import {KeyboardProvider} from 'react-native-keyboard-controller';
+import {useMMKVDevTools} from 'react-native-mmkv-storage-devtools';
 import {SafeAreaProvider} from 'react-native-safe-area-context';
 import {useZustandDevTools} from 'rozenite-zustand-devtools';
 import ErrorBoundaryScreen from 'screens/errorboundary';
@@ -17,8 +18,10 @@ import {
   useAppColorScheme,
   useAppLanguage,
   useHydration,
+  storage as zustandStorage,
   zustandStores,
 } from 'stores';
+import {localStorage} from 'stores/localstorage';
 import {Uniwind} from 'uniwind';
 import {useControlWindowInsets} from 'utils';
 import Routes from './routes';
@@ -45,6 +48,7 @@ const config: HeroUINativeConfig = {
 const App = () => {
   useNetworkActivityDevTools();
   useZustandDevTools(zustandStores);
+  useMMKVDevTools({storages: [zustandStorage, localStorage]});
   const {left} = useControlWindowInsets();
   const {i18n} = useTranslation(),
     hydrated = useHydration(),

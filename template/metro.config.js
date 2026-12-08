@@ -15,5 +15,5 @@ module.exports = withRozenite(
     cssEntryFile: './src/global.css',
     dtsFile: './src/typings/uniwind-types.d.ts',
   }),
-  {enabled: process.env.WITH_ROZENITE === 'true'},
+  {enabled: process.env.NODE_ENV !== 'production'},
 );
