@@ -1,3 +1,5 @@
+import java.text.SimpleDateFormat
+
 apply plugin: "com.android.application"
 apply plugin: "org.jetbrains.kotlin.android"
 apply plugin: "com.facebook.react"
@@ -76,6 +78,62 @@ def keystorePropertiesFile = rootProject.file("keystore.properties")
 def keystoreProperties = new Properties()
 keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
 
+/**
+ * Chọn version name dựa trên flavor
+ * @param flavorName Build flavor
+ * @return Version name
+ */
+def resolveVersionName(String flavorName = "") {
+    if (flavorName) {
+        def flavor = android.productFlavors.findByName(flavorName)
+        if (flavor != null && flavor.versionName) {
+            return flavor.versionName
+        }
+    }
+    return android.defaultConfig.versionName ?: "1.0.0"
+}
+
+/**
+ * Đổi tên file cho release build
+ * @param flavorName Build flavor
+ * @return Tên file mới
+ */
+def getReleaseOutputBaseName(String flavorName = "") {
+    def appName = rootProject.name ?: "app"
+    def verName = resolveVersionName(flavorName)
+    def suffix = new SimpleDateFormat("yyMMdd.HHmm").format(new Date())
+    def flavorPart = flavorName ? "_${flavorName}" : ""
+    return "${appName}_v${verName}${flavorPart}_${suffix}"
+}
+
+/**
+ * Di chuyển file release ra thư mục android
+ * @param sourceFile File nguồn
+ * @param destDir Thư mục đích
+ * @param newFileName Tên file mới
+ */
+def moveReleaseFile(File sourceFile, File destDir, String newFileName) {
+    if (sourceFile == null || !sourceFile.exists()) return
+    if (!destDir.exists()) {
+        destDir.mkdirs()
+    }
+    def destFile = new File(destDir, newFileName)
+    if (destFile.exists()) {
+        destFile.delete()
+    }
+    java.nio.file.Files.move(
+        sourceFile.toPath(),
+        destFile.toPath(),
+        java.nio.file.StandardCopyOption.REPLACE_EXISTING
+    )
+    println "Moved release artifact to: ${destFile.absolutePath}"
+}
+
+/**
+ * Thư mục android để lưu file release
+ */
+def androidReleaseDir = rootProject.projectDir // -> .../android
+
 android {
     ndkVersion rootProject.ext.ndkVersion
     buildToolsVersion rootProject.ext.buildToolsVersion
@@ -116,6 +174,27 @@ android {
             proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
         }
     }
+    applicationVariants.all { variant ->
+        if (variant.buildType.name == "release") {
+            def flavorName = variant.flavorName ?: ""
+            def baseName = getReleaseOutputBaseName(flavorName)
+
+            variant.outputs.all { output ->
+                output.outputFileName = "${baseName}.apk"
+            }
+
+            variant.assembleProvider.configure { assembleTask ->
+                assembleTask.doLast {
+                    def apkDir = file("${buildDir}/outputs/apk/${variant.name}")
+                    if (apkDir.exists()) {
+                        apkDir.eachFileMatch(~/.*\.apk$/) { apkFile ->
+                            moveReleaseFile(apkFile, androidReleaseDir, "${baseName}.apk")
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
 dependencies {
@@ -126,5 +205,23 @@ dependencies {
         implementation("com.facebook.react:hermes-android")
     } else {
         implementation jscFlavor
+    }
+}
+
+tasks.configureEach { task ->
+    if (task.name.startsWith("bundle") && task.name.endsWith("Release")) {
+        task.doLast {
+            def withoutPrefix = task.name.replaceFirst(/^bundle/, "")
+            def flavorPartRaw = withoutPrefix.replaceFirst(/Release$/, "")
+            def flavorName = flavorPartRaw ? flavorPartRaw.uncapitalize() : ""
+
+            def baseName = getReleaseOutputBaseName(flavorName)
+            def bundleDir = file("${buildDir}/outputs/bundle/${flavorName ? "${flavorName}Release" : "release"}")
+            if (bundleDir.exists()) {
+                bundleDir.eachFileMatch(~/.*\.aab$/) { aabFile ->
+                    moveReleaseFile(aabFile, androidReleaseDir, "${baseName}.aab")
+                }
+            }
+        }
     }
 }

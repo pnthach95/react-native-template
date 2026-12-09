@@ -16,6 +16,8 @@ template/vendor/bundle/
 template/Gemfile.lock
 template/yarn.lock
 **/.cxx
+*.apk
+*.aab
 
 # Yarn
 **/.yarn/*

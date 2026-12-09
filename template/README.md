@@ -2,12 +2,29 @@
 
 ## Android
 
+Run app:
 ```sh
 yarn android
 ```
 
+> [!NOTE]
+> Để build release cần tạo keystore trước.
+
+Build apk:
+```sh
+yarn build-release-apk
+```
+
+Build aab:
+```sh
+yarn build-release-aab
+```
+
+File release Android (apk, aab) nằm trong thư mục [`android`](android/). Không cần vào `android/app/build/outputs` để tìm.
+
 ## iOS
 
+<!-- Khi có SPM thì sửa lại -->
 Cài pod bằng 1 trong 2 cách:
 
 ```sh
@@ -18,7 +35,9 @@ npx pod-install@latest
 bundle install;cd ios;bundle exec pod install;cd ..
 ```
 
-Chạy app bằng lệnh `yarn ios` hoặc file xcworkspace trong thư mục `ios`.
+Chạy app bằng lệnh `yarn ios` hoặc mở file **xcworkspace** trong thư mục `ios` bằng lệnh `yarn xcode`.
+
+Đổi icon app cho iOS trong file [AppDev.icon](ios/ProjectName/AppDev.icon) và [AppProd.icon](ios/ProjectName/AppProd.icon) bằng [Icon Composer của Xcode 26+](https://developer.apple.com/documentation/Xcode/creating-your-app-icon-using-icon-composer).
 
 ## Theme
 
@@ -28,7 +47,13 @@ Chạy app bằng lệnh `yarn ios` hoặc file xcworkspace trong thư mục `io
 
 Project sử dụng bộ HeroUI làm giao diện: https://heroui.com/en/docs/native/components
 
-Nếu thiếu hoặc không có component nào phù hợp, tham khảo thêm từ React Native Reusables. Cài đặt bằng cách copy code theo chế độ Manual + Uniwind và sửa code lại cho phù hợp: https://reactnativereusables.com/docs/components/skeleton
+Nếu thiếu hoặc không có component nào phù hợp, tham khảo thêm từ các nguồn khác có hỗ trợ Uniwind như:
+
+- [AniUI](https://www.aniui.dev/docs)
+- [beUI](https://beui.dev/react-native)
+- [React Native Reusables](https://reactnativereusables.com/docs)
+
+Cài đặt bằng cách copy code theo chế độ Manual + Uniwind và sửa code lại cho phù hợp.
 
 Tạo thêm các component sử dụng được `className` bằng `withUniwind` trong file [src/components/uniwind/index.tsx](src/components/uniwind/index.tsx).
 
@@ -87,8 +112,6 @@ Mọi định danh (tên biến, hằng, phương thức, lớp, đối tượng
 
 ## Ghi chú khác
 
-- Đổi icon app cho iOS trong file AppDev.icon và AppProd.icon bằng [Icon Composer của Xcode 26+](https://developer.apple.com/documentation/Xcode/creating-your-app-icon-using-icon-composer)
+- Nếu sử dụng `...ClassName` mà không có gợi ý, thêm nó vào `tailwindCSS.classAttributes` trong file [`.vscode/settings.json`](.vscode/settings.json) và `sortTailwindcss.attributes` trong file [`.oxfmtrc.json`](.oxfmtrc.json).
 
-- Nếu sử dụng `...ClassName` mà không có gợi ý, thêm nó vào `tailwindCSS.classAttributes` trong file `.vscode/settings.json` và `sortTailwindcss.attributes` trong file `.oxfmtrc.json`.
-
-- Sau khi upgrade node, xóa file `ios/.xcode.env.local` và chạy lại pod để tránh lỗi build
+- Sau khi upgrade node, xóa file `ios/.xcode.env.local` và chạy lại pod để tránh lỗi build. Hoặc mở file và đổi version cho đúng với version đã cài.
