@@ -64,6 +64,7 @@
     "src/typings/uniwind-types.d.ts",
     "ios/*",
     ".agents/*",
+    "scripts/*.json",
     "skills/*"
   ]
 }
