@@ -13,7 +13,7 @@ import {useTranslation} from 'react-i18next';
 import {View} from 'react-native';
 import {FadeIn} from 'react-native-reanimated';
 import {useStorage} from 'stores/localstorage';
-import type {TextInput as RNTextInput} from 'react-native';
+import type {TextInputInstance} from 'react-native';
 
 type SignInForm = {
   username: string;
@@ -21,7 +21,7 @@ type SignInForm = {
 };
 
 const FormScreen = () => {
-  const passRef = useRef<RNTextInput>(null);
+  const passRef = useRef<TextInputInstance>(null);
   const {toast} = useToast();
   const {t} = useTranslation();
   const [savedUsername, setSavedUsername] = useStorage('username', '');
@@ -31,22 +31,23 @@ const FormScreen = () => {
   const [hidePass, setHidePass] = useState(true);
   const [loading, setLoading] = useState(false);
 
-  const onSignIn = handleSubmit(async ({username}) => {
-    setLoading(true);
-    setHidePass(true);
-    try {
-      // TODO: login
-      await new Promise(r => setTimeout(r, 2000));
-      setSavedUsername(username);
-      toast.show({label: 'Đăng nhập thành công', variant: 'success'});
-    } catch (error) {
-      if (error instanceof Error) {
-        setError('password', {message: error.message, type: 'validate'});
+  const onSignIn = () =>
+    handleSubmit(async ({username}) => {
+      setLoading(true);
+      setHidePass(true);
+      try {
+        // TODO: login
+        await new Promise(r => setTimeout(r, 2000));
+        setSavedUsername(username);
+        toast.show({label: 'Đăng nhập thành công', variant: 'success'});
+      } catch (error) {
+        if (error instanceof Error) {
+          setError('password', {message: error.message, type: 'validate'});
+        }
+      } finally {
+        setLoading(false);
       }
-    } finally {
-      setLoading(false);
-    }
-  });
+    });
 
   const onPressHidePass = () => setHidePass(!hidePass);
 

@@ -9,9 +9,6 @@ import {AppRegistry, LogBox} from 'react-native';
 import App from 'routes';
 import {name as appName} from './app.json';
 
-LogBox.ignoreLogs([
-  'InteractionManager has been deprecated',
-  'SafeAreaView has been deprecated',
-]);
+LogBox.ignoreLogs(['SafeAreaView has been deprecated']);
 
 AppRegistry.registerComponent(appName, () => App);

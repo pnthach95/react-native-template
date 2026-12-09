@@ -22,11 +22,11 @@ Chạy app bằng lệnh `yarn ios` hoặc file xcworkspace trong thư mục `io
 
 ## Theme
 
-Để chỉnh sửa theme cho app, xem document của HeroUI [về theme](https://v3.heroui.com/docs/native/getting-started/theming) và [về màu](https://v3.heroui.com/docs/native/getting-started/colors) để biết tên biến màu và đổi trong file [global.css](src/global.css).
+Để chỉnh sửa theme cho app, xem document của HeroUI [về theme](https://heroui.com/en/docs/native/getting-started/theming) và [về màu](https://heroui.com/en/docs/native/getting-started/colors) để biết tên biến màu và đổi trong file [global.css](src/global.css).
 
 ## Component
 
-Project sử dụng bộ HeroUI làm giao diện: https://v3.heroui.com/docs/native/components
+Project sử dụng bộ HeroUI làm giao diện: https://heroui.com/en/docs/native/components
 
 Nếu thiếu hoặc không có component nào phù hợp, tham khảo thêm từ React Native Reusables. Cài đặt bằng cách copy code theo chế độ Manual + Uniwind và sửa code lại cho phù hợp: https://reactnativereusables.com/docs/components/skeleton
 
@@ -68,7 +68,7 @@ src/
 ├─ utils/                     # - Thư mục chứa các loại file ts cho chức năng khác
 │ ├─ index.ts                 #  • File chứa định nghĩa hằng, function phụ trợ
 │ └─ styles.ts                #  • File chứa style dùng chung cho app, chỉ sử dụng nếu không dùng được className
-└─ global.css                 # - File CSS cho Uniwind và HeroUI. Đọc thêm: https://docs.uniwind.dev/theming/global-css, https://v3.heroui.com/docs/native/getting-started/theming
+└─ global.css                 # - File CSS cho Uniwind và HeroUI. Đọc thêm: https://docs.uniwind.dev/theming/global-css, https://heroui.com/en/docs/native/getting-started/theming
 ```
 
 ## Quy định về code
@@ -89,8 +89,6 @@ Mọi định danh (tên biến, hằng, phương thức, lớp, đối tượng
 
 - Đổi icon app cho iOS trong file AppDev.icon và AppProd.icon bằng [Icon Composer của Xcode 26+](https://developer.apple.com/documentation/Xcode/creating-your-app-icon-using-icon-composer)
 
-- Nếu sử dụng `...ClassName` mà không có gợi ý, thêm nó vào `tailwindCSS.classAttributes` trong file `.vscode/settings.json` và `tailwindAttributes` trong file `.prettierrc`.
-
-- Nếu build iOS + Firebase lỗi, đọc workaround, paste fix vào Podfile: https://github.com/invertase/react-native-firebase/issues/8883#issuecomment-3991498731
+- Nếu sử dụng `...ClassName` mà không có gợi ý, thêm nó vào `tailwindCSS.classAttributes` trong file `.vscode/settings.json` và `sortTailwindcss.attributes` trong file `.oxfmtrc.json`.
 
 - Sau khi upgrade node, xóa file `ios/.xcode.env.local` và chạy lại pod để tránh lỗi build

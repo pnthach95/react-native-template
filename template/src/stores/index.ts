@@ -18,7 +18,7 @@ export const storage = new MMKVLoader()
 
 const useAppStore = create<StoreState>()(
   persist(
-    _ => ({
+    _a => ({
       appTheme: Appearance.getColorScheme() === 'dark' ? 'dark' : 'light',
       appLanguage: 'vi',
     }),

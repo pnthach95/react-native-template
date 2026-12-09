@@ -1,8 +1,7 @@
 {
   "recommendations": [
-    "dbaeumer.vscode-eslint",
+    "oxc.oxc-vscode",
     "lydanne.i18n-ally-next",
-    "esbenp.prettier-vscode",
     "bradlc.vscode-tailwindcss"
   ]
 }
