@@ -3,7 +3,6 @@
   "include": [
     "**/*.ts",
     "**/*.tsx",
-    "eslint.config.js",
     "index.js",
     "react-native.config.js",
     "scripts/**/*",
