@@ -24,7 +24,9 @@ File release Android (apk, aab) nằm trong thư mục [`android`](android/). Kh
 
 ## iOS
 
-<!-- Khi có SPM thì sửa lại -->
+> [!NOTE]
+> SPM đã có thể sử dụng từ 0.89, nhưng vẫn cần dùng pod cho đến khi tất cả các dependency tương thích trước khi chuyển đổi
+
 Cài pod bằng 1 trong 2 cách:
 
 ```sh
