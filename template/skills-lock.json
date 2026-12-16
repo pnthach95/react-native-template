@@ -1,99 +1,52 @@
 {
   "skills": {
-    "argent-android-emulator-setup": {
-      "computedHash": "c0a181a75b6f297a08496900eaa17827e047baddb09993733e9fa2e585408471",
-      "source": "./node_modules/@swmansion/argent/skills",
-      "sourceType": "local"
-    },
     "argent-create-e2e": {
-      "computedHash": "c5a1f78042bfc644bfdfef352727890b40111aacb2d8f3486ded7d2f3034fd0d",
-      "source": "./node_modules/@swmansion/argent/skills",
-      "sourceType": "local"
-    },
-    "argent-device-interact": {
-      "computedHash": "c91e7bb0e98d93f00af6c42ce28c0e4551a3e9b98533cae1d63f545038163804",
-      "source": "./node_modules/@swmansion/argent/skills",
-      "sourceType": "local"
-    },
-    "argent-ios-device-interact": {
-      "computedHash": "de1702c3caa5e1dc0e220dd770fd2a0f06607aef51419b16736e7093f6c39b31",
-      "source": "./node_modules/@swmansion/argent/skills",
-      "sourceType": "local"
-    },
-    "argent-ios-device-setup": {
-      "computedHash": "65d976c559f9e3764cb6b89014f38212da345e11aec01b61aef6b702a23025d1",
-      "source": "./node_modules/@swmansion/argent/skills",
-      "sourceType": "local"
-    },
-    "argent-ios-simulator-setup": {
-      "computedHash": "20ad8f43c622fdb2aedb477e5ccd9bc5008313221d1000a5c8f489c30035d31f",
-      "source": "./node_modules/@swmansion/argent/skills",
-      "sourceType": "local"
+      "commit": "743a1d48591a99de8bf70f65f9de49e39c8ee74c",
+      "computedHash": "1931df618249a9b61b738ec0fdebada09b80e9cec65e65d0a6dec827247588bc",
+      "ref": "v0.38.0",
+      "skillPath": "packages/skills/skills/argent-create-e2e/SKILL.md",
+      "source": "software-mansion/argent",
+      "sourceType": "github"
     },
     "argent-lens": {
-      "computedHash": "be0e9f4884562f839a5e4bed57ccd2756dcfdaa55b4629414bb908dd9ad28bf0",
-      "source": "./node_modules/@swmansion/argent/skills",
-      "sourceType": "local"
-    },
-    "argent-macos-app-interact": {
-      "computedHash": "f774e3fc6879cee1a49e41d9c31c8307a5dff151dd208e14da2f8b19dff35e59",
-      "source": "./node_modules/@swmansion/argent/skills",
-      "sourceType": "local"
+      "commit": "743a1d48591a99de8bf70f65f9de49e39c8ee74c",
+      "computedHash": "7bb5541d4c7968bb9aeabb6aa237cdeebc6bbfef4fd6e0619325a52a4b6dd58f",
+      "ref": "v0.38.0",
+      "skillPath": "packages/skills/skills/argent-lens/SKILL.md",
+      "source": "software-mansion/argent",
+      "sourceType": "github"
     },
     "argent-metro-debugger": {
-      "computedHash": "b96e69bd6a65f7ee382934deb6407bce13c2963e29ea942d52812d40fa8181da",
-      "source": "./node_modules/@swmansion/argent/skills",
-      "sourceType": "local"
+      "commit": "743a1d48591a99de8bf70f65f9de49e39c8ee74c",
+      "computedHash": "bb7db85947af2f5faf31b3d1d560e1290bde9ec39d7b47a9c14f3cdecc6c6166",
+      "ref": "v0.38.0",
+      "skillPath": "packages/skills/skills/argent-metro-debugger/SKILL.md",
+      "source": "software-mansion/argent",
+      "sourceType": "github"
     },
-    "argent-native-profiler": {
-      "computedHash": "8a5e3609d8115fe11a1b320fadee3306bc9b0a0aa9521084d1861a24a24c7f09",
-      "source": "./node_modules/@swmansion/argent/skills",
-      "sourceType": "local"
+    "argent-profiler": {
+      "commit": "743a1d48591a99de8bf70f65f9de49e39c8ee74c",
+      "computedHash": "a88ca5445aab12b0ac014ec3693cae5cb801808c80406e01aa5e7bf7def328ad",
+      "ref": "v0.38.0",
+      "skillPath": "packages/skills/skills/argent-profiler/SKILL.md",
+      "source": "software-mansion/argent",
+      "sourceType": "github"
     },
-    "argent-qa-e2e": {
-      "computedHash": "e0131fd4956d9b8e659a02690c06ea247169eca9731cdc61bafd6f1b60624f26",
-      "source": "./node_modules/@swmansion/argent/skills",
-      "sourceType": "local"
+    "argent-targets": {
+      "commit": "743a1d48591a99de8bf70f65f9de49e39c8ee74c",
+      "computedHash": "d3014baf7014786ef4b8ecd4b3f80c80e568bcb1fd3909f0020893e28e36c29a",
+      "ref": "v0.38.0",
+      "skillPath": "packages/skills/skills/argent-targets/SKILL.md",
+      "source": "software-mansion/argent",
+      "sourceType": "github"
     },
-    "argent-react-native-app-workflow": {
-      "computedHash": "52fb184430a8fad846133708e9e86d13761b06172cfea96de8b9a75e736e9d11",
-      "source": "./node_modules/@swmansion/argent/skills",
-      "sourceType": "local"
-    },
-    "argent-react-native-optimization": {
-      "computedHash": "3a63c1d10b0e01b892d0e93584aa70263f593008f79f3ce254fee4ea4636fd92",
-      "source": "./node_modules/@swmansion/argent/skills",
-      "sourceType": "local"
-    },
-    "argent-react-native-profiler": {
-      "computedHash": "505f958ada6e421153124455fd2d8907b1d7ace4759fd6f1422e1cd17de0e0da",
-      "source": "./node_modules/@swmansion/argent/skills",
-      "sourceType": "local"
-    },
-    "argent-screen-recording": {
-      "computedHash": "30b067a22db8580ab745a94217830d09dd80273aa5db3bc3f848868ab35e8442",
-      "source": "./node_modules/@swmansion/argent/skills",
-      "sourceType": "local"
-    },
-    "argent-screenshot-diff": {
-      "computedHash": "3d70d8b1ee9c7bc6dc2b322b4d9fc85e11f52e595591446c4fef054bf2e7b71d",
-      "source": "./node_modules/@swmansion/argent/skills",
-      "sourceType": "local"
-    },
-    "argent-settings-permissions": {
-      "computedHash": "ac500866266fd640951e6e1c7c342d80301c492cba9315d75e303a8c1a87641d",
-      "source": "./node_modules/@swmansion/argent/skills",
-      "sourceType": "local"
-    },
-    "argent-test-ui-flow": {
-      "computedHash": "e258c2d039b7aa00b0d44ca96af390c6f4027335bbefe8d31204f3337a54b2d7",
-      "source": "./node_modules/@swmansion/argent/skills",
-      "sourceType": "local"
-    },
-    "argent-tv-interact": {
-      "computedHash": "d11c7de11326d683a15ecca484a2ec79148c87db1c297826d6d2c26424519ede",
-      "source": "./node_modules/@swmansion/argent/skills",
-      "sourceType": "local"
+    "argent-ui-testing": {
+      "commit": "743a1d48591a99de8bf70f65f9de49e39c8ee74c",
+      "computedHash": "8533ec38f385966558c91925b14a5f68277f3c37e8efb2c8e031b65710d8d952",
+      "ref": "v0.38.0",
+      "skillPath": "packages/skills/skills/argent-ui-testing/SKILL.md",
+      "source": "software-mansion/argent",
+      "sourceType": "github"
     },
     "assess-react-native-migration": {
       "computedHash": "ebc1e557c84deb3c22e9df39fffb3876f33ec4a3ac1441b6f059031c5264e4f4",
