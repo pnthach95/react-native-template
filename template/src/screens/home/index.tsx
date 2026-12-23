@@ -34,7 +34,9 @@ import {Fragment, useRef, useState} from 'react';
 import {useTranslation} from 'react-i18next';
 import {StyleSheet, View} from 'react-native';
 import {getBundleId} from 'react-native-device-info';
+import Animated from 'react-native-reanimated';
 import type {KeyboardAwareScrollViewRef} from 'react-native-keyboard-controller';
+import type {MainTabScreenProps} from 'typings/navigation';
 
 interface CheckboxFieldProps {
   isSelected: boolean;
@@ -112,7 +114,10 @@ const CheckboxField: React.FC<CheckboxFieldProps> = ({
   );
 };
 
-const HomeScreen = () => {
+const IMG =
+  'https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/neo2.jpeg';
+
+const HomeScreen = ({navigation}: MainTabScreenProps<'tab1'>) => {
   const scrollRef = useRef<KeyboardAwareScrollViewRef>(null);
   useScrollToTop(scrollRef);
   const {t} = useTranslation();
@@ -479,15 +484,21 @@ const HomeScreen = () => {
         </Popover.Portal>
       </Popover>
       <Typography.Heading type="h3">PressableFeedback</Typography.Heading>
-      <PressableFeedback className="aspect-square max-h-80 w-full overflow-auto">
+      <PressableFeedback
+        className="aspect-square max-h-80 w-full overflow-auto"
+        onPress={() => {
+          navigation.navigate('Gallery', {idx: 0, images: [IMG]});
+        }}>
         <Card className="flex-1">
-          <TurboImage
+          <Animated.View
             className="absolute top-0 right-0 bottom-0 left-0"
-            resizeMode="cover"
-            source={{
-              uri: 'https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/neo2.jpeg',
-            }}
-          />
+            sharedTransitionTag="img-0">
+            <TurboImage
+              className="h-full w-full"
+              resizeMode="cover"
+              source={{uri: IMG}}
+            />
+          </Animated.View>
           <View className="bg-black/40" style={StyleSheet.absoluteFill} />
           <PressableFeedback.Ripple
             animation={{

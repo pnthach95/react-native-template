@@ -11,17 +11,22 @@ import type {GalleryRef, RenderItemInfo} from 'react-native-awesome-gallery';
 import type {RootStackScreenProps} from 'typings/navigation';
 
 const renderItem = ({
+  index,
   item,
   setImageDimensions,
-}: RenderItemInfo<{uri: string}>) => {
+}: RenderItemInfo<{uri: string; index: number}>) => {
   return (
-    <TurboImage
-      className="absolute top-0 right-0 bottom-0 left-0"
-      source={{uri: item.uri}}
-      onSuccess={({nativeEvent: {height, width}}) => {
-        setImageDimensions({width, height});
-      }}
-    />
+    <Animated.View
+      className="h-full w-full"
+      sharedTransitionTag={`img-${index}`}>
+      <TurboImage
+        className="absolute top-0 right-0 bottom-0 left-0"
+        source={{uri: item.uri}}
+        onSuccess={({nativeEvent: {height, width}}) => {
+          setImageDimensions({width, height});
+        }}
+      />
+    </Animated.View>
   );
 };
 
@@ -79,7 +84,7 @@ const GalleryScreen = ({
       <AwesomeGallery
         ref={gallery}
         loop
-        data={route.params.images.map(uri => ({uri}))}
+        data={route.params.images.map((uri, i) => ({uri, index: i}))}
         doubleTapInterval={150}
         initialIndex={route.params.idx}
         keyExtractor={item => item.uri}
