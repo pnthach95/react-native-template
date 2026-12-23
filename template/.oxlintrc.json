@@ -25,6 +25,7 @@
     "__fbBatchedBridgeConfig": "readonly",
     "AbortController": "readonly",
     "Blob": "writable",
+    "Bun": "readonly",
     "alert": "readonly",
     "cancelAnimationFrame": "readonly",
     "cancelIdleCallback": "readonly",
@@ -49,6 +50,7 @@
     "requestAnimationFrame": "writable",
     "requestIdleCallback": "writable",
     "require": "readonly",
+    "Response": "readonly",
     "setImmediate": "writable",
     "setInterval": "readonly",
     "setTimeout": "readonly",
@@ -222,7 +224,7 @@
     "typescript/no-require-imports": [
       "error",
       {
-        "allow": [ "@typescript-eslint/"]
+        "allow": ["@typescript-eslint/"]
       }
     ],
     "typescript/no-this-alias": "error",
