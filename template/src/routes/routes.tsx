@@ -5,6 +5,7 @@ import {
   DarkTheme,
   DefaultTheme,
   NavigationContainer,
+  useIsFocused,
 } from '@react-navigation/native';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import {useReactNavigationDevTools} from '@rozenite/react-navigation-plugin';
@@ -12,12 +13,23 @@ import {useThemeColor} from 'heroui-native/hooks';
 import {useEffect, useRef} from 'react';
 import {StatusBar} from 'react-native';
 import BootSplash from 'react-native-bootsplash';
+import {SharedTransitionBoundary} from 'react-native-reanimated';
 import GalleryScreen from 'screens/gallery';
 import {useAppColorScheme} from 'stores';
 import MainTab from './tabs';
 import type {RootStackParamList} from 'typings/navigation';
 
 const RootStack = createNativeStackNavigator<RootStackParamList>();
+
+function ScreenBoundary({children}: {children: React.ReactNode}) {
+  const isFocused = useIsFocused();
+
+  return (
+    <SharedTransitionBoundary isActive={isFocused}>
+      {children}
+    </SharedTransitionBoundary>
+  );
+}
 
 const Routes = () => {
   const navigationRef = useRef(null);
@@ -58,11 +70,12 @@ const Routes = () => {
     <NavigationContainer ref={navigationRef} theme={theme} onReady={onReady}>
       <StatusBar
         animated
-        translucent
-        backgroundColor="transparent"
         barStyle={appTheme === 'dark' ? 'light-content' : 'dark-content'}
       />
       <RootStack.Navigator
+        screenLayout={({children}) => (
+          <ScreenBoundary>{children}</ScreenBoundary>
+        )}
         screenOptions={{headerBackButtonDisplayMode: 'minimal'}}>
         <RootStack.Screen
           component={MainTab}
